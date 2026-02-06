@@ -1,11 +1,20 @@
-/* style.css */
+/* =========================================
+   GLOBAL VARIABLES & RESET
+   ========================================= */
 :root {
+    /* Royal Mughal Colors */
+    --mughal-indigo: #1a0b2e;       /* Deep Indigo Text */
+    --mughal-primary: #2e003e;      /* Primary Headers */
+    --mughal-green: #006B3C;        /* Emerald Green Accent */
+    --mughal-green-bright: #009e60; /* Hover Green */
+    --white-bg: #ffffff;
     --vir-red: #D22B1E;
     --vir-beige: #EFE6D5;
     --vir-orange: #FFD700;
-    --font-head: 'Anton', sans-serif;
-    --font-sub: 'Playfair Display', serif;
-    --font-body: 'Roboto', sans-serif;
+    
+    /* Fonts */
+    --font-main: 'Oswald', sans-serif;
+    --font-hand: 'Playwrite NZ Basic', cursive;
 }
 
 * {
@@ -14,14 +23,18 @@
     box-sizing: border-box;
 }
 
-body.no-scroll {
-    overflow: hidden;
+/* =========================================
+   INDEX PAGE STYLES (Slideshow & Nav)
+   ========================================= */
+.index-body {
+    overflow: hidden; /* Prevents scrolling on home page */
     height: 100vh;
     width: 100vw;
-    background-color: var(--vir-beige);
+    background-color: var(--white-bg);
+    font-family: var(--font-main);
 }
 
-/* === Slideshow === */
+/* Slideshow */
 .slideshow-container {
     position: absolute;
     top: 0;
@@ -40,32 +53,68 @@ body.no-scroll {
     background-size: cover;
     background-position: center;
     opacity: 0;
-    transition: opacity 1s ease-in-out;
+    transition: opacity 1.5s ease-in-out;
 }
 
 .slide.active {
     opacity: 1;
 }
 
-/* === Bottom Navigation === */
+/* Poster Text on Slides */
+.poster-content {
+    text-align: center;
+    padding-top: 5vh;
+    color: var(--mughal-indigo); /* Changed from red to indigo */
+}
+
+.slide-title {
+    font-family: var(--font-main);
+    font-size: 8rem;
+    line-height: 0.8;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.slide-sub {
+    font-family: var(--font-main);
+    font-size: 3rem;
+    color: black;
+    font-weight: 300;
+}
+
+.script-font {
+    font-family: var(--font-hand);
+    color: var(--mughal-green);
+    font-weight: 400;
+}
+
+.slide-text {
+    font-family: var(--font-main);
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+    margin-top: 10px;
+    font-weight: 300;
+}
+
+/* Bottom Navigation Buttons */
 .bottom-nav {
     position: fixed;
-    bottom: 30px;
+    bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
     display: flex;
-    gap: 15px;
+    gap: 20px;
 }
 
 .nav-pill {
     background-color: var(--vir-red);
     color: white;
     text-decoration: none;
-    font-family: var(--font-body);
+    font-family: var(--font-main);
     font-weight: 700;
     padding: 12px 25px;
-    border-radius: 50px;
+    border-radius: 50px; /* Pill shape */
     border: none;
     cursor: pointer;
     font-size: 0.9rem;
@@ -79,120 +128,17 @@ body.no-scroll {
     background-color: #b01f15;
 }
 
-/* === Contact Modal === */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 20;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    backdrop-filter: blur(5px);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.modal-overlay.show {
-    opacity: 1;
-    visibility: visible;
-}
-
-.hidden {
-    display: none;
-}
-
-.modal-content {
-    position: relative;
-    background: transparent;
-    width: 600px;
-    max-width: 90%;
-    color: white;
-    font-family: var(--font-body);
-    transform: scale(0.8);
-    opacity: 0;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-.modal-overlay.show .modal-content {
-    transform: scale(1);
-    opacity: 1;
-}
-
-.close-btn {
-    position: absolute;
-    top: -30px;
-    right: 0;
-    font-size: 2rem;
-    cursor: pointer;
-    color: white;
-}
-
-.form-row {
-    display: flex;
-    gap: 20px;
-}
-
-.input-group {
-    flex: 1;
-    margin-bottom: 20px;
-}
-
-.input-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
-}
-
-.input-group input, .input-group textarea {
-    width: 100%;
-    padding: 10px;
-    border: none;
-    border-radius: 2px;
-}
-
-.submit-btn {
-    background: white;
-    color: black;
-    border: none;
-    padding: 10px 30px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 20px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
 /* =========================================
-   ROYAL MUGHAL BOOKING STYLES (WHITE BG + SPACING FIX)
-   Uses fonts: Oswald & Playwrite NZ Basic
+   BOOKING PAGE STYLES (Use for booking.html)
    ========================================= */
-
-:root {
-    /* Royal Colors */
-    --mughal-indigo: #1a0b2e;      /* Deep Indigo for dark text */
-    --mughal-primary: #2e003e;     /* Slightly lighter indigo */
-    --mughal-green: #006B3C;       /* Emerald Green accent */
-    --mughal-green-bright: #009e60;/* Bright green for hovers */
-    
-    /* Fonts from your images */
-    --font-main: 'Oswald', sans-serif;
-    --font-hand: 'Playwrite NZ Basic', cursive;
-}
-
-/* Background: Clean White */
 .booking-body {
-    background-color: #ffffff; 
+    background-color: var(--white-bg); 
     margin: 0;
     color: var(--mughal-indigo); 
     min-height: 100vh;
     font-family: var(--font-main);
 }
 
-/* Top Bar */
 .top-bar {
     background-color: var(--mughal-indigo); 
     color: var(--mughal-green-bright);
@@ -208,17 +154,15 @@ body.no-scroll {
     z-index: 100;
 }
 
-/* Main Container */
 .royal-container {
     max-width: 900px;
     margin: 0 auto;
     padding: 60px 20px;
 }
 
-/* Typography Headers */
 .booking-header {
     text-align: center;
-    margin-bottom: 80px; /* Gap between "Royal Homecoming" and first month */
+    margin-bottom: 80px;
 }
 
 .main-title-royal {
@@ -238,15 +182,12 @@ body.no-scroll {
     font-size: 2.5rem; 
     margin: 10px 0 0 0;
     font-weight: 400;
-    letter-spacing: 0px;
 }
 
-/* === NEW: MONTH SPACING === */
 .month-block {
-    margin-bottom: 100px; /* Added significant gap between months */
+    margin-bottom: 100px; /* Gap between months */
 }
 
-/* Month Headers */
 .month-name {
     font-family: var(--font-main);
     font-weight: 400;
@@ -257,12 +198,8 @@ body.no-scroll {
     letter-spacing: 5px;
 }
 
-/* Decorative Separator - HIDDEN */
-.separator-arch {
-    display: none;
-}
+.separator-arch { display: none; }
 
-/* The Tour Rows */
 .tour-row {
     display: flex;
     justify-content: space-between;
@@ -284,7 +221,6 @@ body.no-scroll {
     letter-spacing: 1px;
 }
 
-/* The Emerald Button */
 .btn-royal {
     background-color: transparent;
     color: var(--mughal-green);
@@ -307,7 +243,6 @@ body.no-scroll {
     transform: scale(1.05);
 }
 
-/* Footer */
 .site-footer {
     background-color: var(--mughal-indigo); 
     padding: 50px 0;
@@ -332,8 +267,152 @@ body.no-scroll {
     color: var(--mughal-green-bright);
 }
 
+/* =========================================
+   CONTACT MODAL STYLES (White Card)
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 11, 46, 0.9); /* Dark Indigo dimming */
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hidden { display: none; }
+
+.modal-content {
+    position: relative;
+    background-color: var(--white-bg);
+    width: 600px;
+    max-width: 90%;
+    padding: 50px 40px;
+    color: var(--mughal-indigo);
+    font-family: var(--font-main);
+    border: 1px solid var(--mughal-green); 
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.modal-overlay.show .modal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.modal-content h2 {
+    font-family: var(--font-main);
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    color: var(--mughal-primary);
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 3rem;
+    cursor: pointer;
+    color: var(--mughal-indigo);
+    font-weight: 200;
+    transition: color 0.3s;
+    line-height: 1;
+}
+
+.close-btn:hover { color: var(--mughal-green); }
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.input-group {
+    flex: 1;
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mughal-green);
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    padding: 12px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #e0e0e0;
+    border-radius: 0;
+    font-family: var(--font-main);
+    font-size: 1.1rem;
+    color: var(--mughal-indigo);
+    letter-spacing: 1px;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    outline: none;
+    border-bottom: 2px solid var(--mughal-green);
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #ccc;
+    font-weight: 300;
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    background-color: transparent;
+    color: var(--mughal-green);
+    border: 2px solid var(--mughal-green);
+    padding: 15px 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-family: var(--font-main);
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background-color: var(--mughal-green);
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 107, 60, 0.2);
+    transform: translateY(-2px);
+}
+
 /* Mobile Responsive */
 @media (max-width: 600px) {
+    .slide-title { font-size: 4rem; }
     .main-title-royal { font-size: 3.5rem; }
     .sub-title-royal { font-size: 2rem; }
     .tour-row { 
@@ -345,4 +424,5 @@ body.no-scroll {
     .tour-info { font-size: 1.1rem; }
     .btn-royal { width: 100%; text-align: center; }
     .site-footer { flex-direction: column; gap: 20px; }
+    .bottom-nav { width: 90%; flex-wrap: wrap; justify-content: center; }
 }
