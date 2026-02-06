@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myra Singh | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@1,400;1,700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="no-scroll">
+
+    <div class="slideshow-container">
+        <div class="slide active" style="background-image: url('poster1.jpg');"></div>
+        <div class="slide" style="background-image: url('poster2.png');"></div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button id="btn-contact" class="nav-pill">CONTACT</button>
+        <a href="booking.html" class="nav-pill">HEY STRANGER</a>
+        <a href="https://open.spotify.com" target="_blank" class="nav-pill">SOUNDS OF INDIA</a>
+    </nav>
+
+    <div id="contact-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Contact Myra</h2>
+            <form>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Name *</label>
+                        <input type="text" placeholder="First Name">
+                    </div>
+                    <div class="input-group">
+                        <label>&nbsp;</label>
+                        <input type="text" placeholder="Last Name">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Email *</label>
+                    <input type="email">
+                </div>
+                <div class="input-group">
+                    <label>Message *</label>
+                    <textarea rows="4"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">SUBMIT</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
